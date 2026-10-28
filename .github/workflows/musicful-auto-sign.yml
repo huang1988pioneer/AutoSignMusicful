@@ -36,11 +36,11 @@ jobs:
         id: check
         shell: bash
         run: |
-          # Scheduled runs are paused after 2026-11-26 (Taiwan time, that day still runs).
+          # Scheduled runs stop from 2026-11-01 (Taiwan time; 2026-10-31 still runs).
           # Manual workflow_dispatch runs are not affected.
           today=$(TZ=Asia/Taipei date +%Y%m%d)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$today" -gt 20261126 ]; then
-            echo "Scheduled runs paused after 2026-11-26 (Taiwan date ${today}); skipping."
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$today" -gt 20261031 ]; then
+            echo "Scheduled runs stopped from 2026-11-01 (Taiwan date ${today}); skipping."
             echo "active=false" >> "$GITHUB_OUTPUT"
           else
             echo "active=true" >> "$GITHUB_OUTPUT"
